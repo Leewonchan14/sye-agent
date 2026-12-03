@@ -16,13 +16,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_ENV === "production"
-    ? process.env.VERCEL_PROJECT_PRODUCTION_URL
-    : process.env.VERCEL_URL) ||
-  "http://localhost:3000";
-const SITE_URL = BASE_URL.startsWith("http") ? BASE_URL : `https://${BASE_URL}`;
+const SITE_URL = "https://xn--oj4bo2g00a.wonchan.kr";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,7 +24,11 @@ export const metadata: Metadata = {
   description: "작고 귀여운 하치와레가 메이트로 도와줄게요♪",
   icons: {
     icon: [{ url: "/munjackgui.png", sizes: "384x384", type: "image/png" }],
-    apple: { url: "/munjackgui.png", sizes: "384x384", type: "image/png" },
+    apple: {
+      url: "/apple-touch-icon.png",
+      sizes: "180x180",
+      type: "image/png",
+    },
   },
   openGraph: {
     url: SITE_URL,
@@ -38,16 +36,10 @@ export const metadata: Metadata = {
     description: "하치와레 메이트가 도와줄게요♪",
     images: [
       {
-        url: "/munjackgui.png",
-        width: 384,
-        height: 384,
-        alt: "하치와레",
-      },
-      {
-        url: "/munjackgui-thinking.png",
-        width: 200,
-        height: 200,
-        alt: "하치와레 생각중",
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "하치와레 메이트",
       },
     ],
     type: "website",
@@ -57,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "하치와레 메이트",
     description: "하치와레 메이트가 도와줄게요♪",
-    images: ["/munjackgui.png"],
+    images: ["/og.png"],
   },
 };
 
