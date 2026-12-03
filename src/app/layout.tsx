@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: SITE_URL,
+    siteName: "하치와레 메이트",
     title: "하치와레 메이트",
     description: "하치와레 메이트가 도와줄게요♪",
     images: [
