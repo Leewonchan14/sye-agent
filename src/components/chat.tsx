@@ -194,7 +194,7 @@ const ChatInner = ({ sessionId }: { sessionId: string }) => {
 
     toast.error("메시지를 보내지 못했어요", {
       description: chatErrorMessage(error),
-      duration: 12_000,
+      duration: 5000,
       action: { label: "다시 시도", onClick: () => regenerate() },
     });
 
@@ -255,7 +255,7 @@ const ChatInner = ({ sessionId }: { sessionId: string }) => {
             // 더 이상 이어받을 게 없다 — 중단으로 표시하고 스피너를 멈춘다.
             toast.error("턴이 중단됐어요", {
               description: "연결이 끊겨 이어받지 못했어요. 다시 시도해 주세요.",
-              duration: 10_000,
+              duration: 5000,
             });
             // 마감 상태를 저장해 다음 방문에서 같은 재개를 반복하지 않게 한다.
             const marked = markLastInterrupted(rawMessagesRef.current);
@@ -338,7 +338,7 @@ const ChatInner = ({ sessionId }: { sessionId: string }) => {
       if (text) setUnanswered(text);
       toast.error("응답이 오지 않아 요청을 정리했어요", {
         description: "서버가 응답하지 않았어요. 다시 시도해 주세요.",
-        duration: 10_000,
+        duration: 5000,
       });
     } catch (error) {
       console.error("[chat] stall recovery failed:", error);

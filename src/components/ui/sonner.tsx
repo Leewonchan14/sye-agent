@@ -14,6 +14,7 @@ export const Toaster = (props: ToasterProps) => (
   <Sonner
     position="top-center"
     richColors
+    duration={5000}
     closeButton
     toastOptions={{ closeButtonAriaLabel: "닫기" }}
     className="toaster group"
