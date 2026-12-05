@@ -16,10 +16,7 @@ import {
   MessageCircle,
   Newspaper,
   Palmtree,
-  PanelLeft,
-  Search,
   Settings,
-  SquarePen,
   Upload,
   Wallet,
 } from "lucide-react";
@@ -27,7 +24,6 @@ import {
 import { useRouter } from "next/navigation";
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,10 +33,22 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+  SidebarSeparator,
+} from "@/components/ui/sidebar";
 import { useAuthStore } from "@/lib/auth-store";
 import { dayjs } from "@/lib/kst";
-import { cn } from "@/lib/utils";
 
 const JEJU_URL = "https://jeju.성예은.shop";
 const MONITOR_URL = "https://monitor.성예은.shop";
@@ -69,9 +77,6 @@ interface Props {
   activeSessionId: string;
   activeNav?: SidebarNav;
   onSelect: (id: string) => void;
-  onNew: () => void;
-  isOpen: boolean;
-  onToggle: () => void;
 }
 
 /** Frequently used in-app features, always visible. */
@@ -99,60 +104,31 @@ const EXTERNAL_LINKS = [
 
 const SETTINGS_KEYS: readonly string[] = SETTINGS_NAV.map((n) => n.key);
 
-const truncate = (t: string, n: number) => (t.length > n ? t.slice(0, n) + "..." : t);
-
 interface MoreMenuProps {
   activeNav?: SidebarNav;
-  collapsed: boolean;
 }
 
 /** Footer menu holding chat settings, sister-site links and logout. */
-const MoreMenu = ({ activeNav, collapsed }: MoreMenuProps) => {
+const MoreMenu = ({ activeNav }: MoreMenuProps) => {
   const router = useRouter();
   const logout = useAuthStore((s) => s.logout);
   const inSettings = !!activeNav && SETTINGS_KEYS.includes(activeNav);
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          collapsed ? (
-            <Button
-              variant="ghost"
-              size="icon-lg"
-              aria-label="설정 · 더보기"
-              className={cn(inSettings && "bg-canvas-card text-ink")}
-            />
-          ) : (
-            <Button
-              variant="ghost"
-              className={`w-full justify-start ${inSettings && "bg-canvas-card text-ink"}`}
-            />
-          )
-        }
-      >
-        {collapsed ? (
-          <Settings className="h-5 w-5" />
-        ) : (
-          <>
-            <Settings className="h-4 w-4" />
-            <span className="flex-1 text-left">설정 · 더보기</span>
-            <ChevronUp className="h-4 w-4 text-muted-soft" />
-          </>
-        )}
+      <DropdownMenuTrigger render={<SidebarMenuButton isActive={inSettings} />}>
+        <Settings />
+        <span>설정 · 더보기</span>
+        <ChevronUp className="ml-auto" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent
-        side={collapsed ? "right" : "top"}
-        align={collapsed ? "end" : "start"}
-        className={cn(collapsed && "w-52")}
-      >
+      <DropdownMenuContent side="top" align="start">
         <DropdownMenuGroup>
           <DropdownMenuLabel>채팅 설정</DropdownMenuLabel>
           {SETTINGS_NAV.map(({ key, href, label, icon: Icon }) => (
             <DropdownMenuItem
               key={key}
               onClick={() => router.push(href)}
-              className={cn(activeNav === key && "bg-accent text-accent-foreground")}
+              className={activeNav === key ? "bg-accent text-accent-foreground" : ""}
             >
               <Icon />
               {label}
@@ -180,14 +156,7 @@ const MoreMenu = ({ activeNav, collapsed }: MoreMenuProps) => {
   );
 };
 
-export const SessionSidebar = ({
-  activeSessionId,
-  activeNav,
-  onSelect,
-  onNew,
-  isOpen,
-  onToggle,
-}: Props) => {
+export const SessionSidebar = ({ activeSessionId, activeNav, onSelect }: Props) => {
   const tk = useAuthStore((s) => s.token);
   const router = useRouter();
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -231,165 +200,103 @@ export const SessionSidebar = ({
     return () => observer.disconnect();
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  const css = (k: string) => `var(--${k})`;
-
   return (
-    <aside
-      className={`flex h-dvh shrink-0 flex-col overflow-hidden border-r border-hairline bg-canvas text-ink transition-all duration-200 ease-out ${
-        isOpen ? "w-[288px]" : "w-13"
-      }`}
-    >
-      {isOpen ? (
-        <>
-          {/* Header: brand + primary chat actions */}
-          <div className="flex h-14 items-center gap-1 pr-2 pl-4">
-            <div className="flex min-w-0 flex-1 items-center gap-2">
+    <Sidebar variant="inset" collapsible="offcanvas">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size="lg"
+              className="h-auto p-1.5"
+              tooltip="하치와레 메이트"
+              onClick={() => router.push("/")}
+            >
               <Avatar size="sm">
                 <AvatarImage src="/munjackgui.png" alt="하치와레" />
               </Avatar>
-              <span className="truncate text-sm font-medium">하치와레 메이트</span>
-            </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => router.push("/search")}
-              aria-label="대화 검색"
-              title="대화 검색"
-              className={cn(activeNav === "search" && "bg-canvas-card text-ink")}
-            >
-              <Search className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onNew}
-              aria-label="새 채팅"
-              title="새 채팅"
-            >
-              <SquarePen className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onToggle}
-              aria-label="Close sidebar"
-            >
-              <PanelLeft className="h-4 w-4" />
-            </Button>
-          </div>
+              <div className="grid flex-1 text-left leading-tight">
+                <span className="truncate text-sm font-semibold">하치와레 메이트</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  우리 둘만의 메이트
+                </span>
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
 
-          {/* In-app features */}
-          <div className="space-y-1 px-3 pb-2">
-            {APP_NAV.map(({ key, href, label, icon: Icon }) => (
-              <Button
-                key={key}
-                variant="ghost"
-                className={`w-full justify-start ${activeNav === key && "bg-canvas-card text-ink"}`}
-                onClick={() => router.push(href)}
-              >
-                <Icon className="h-4 w-4" />
-                {label}
-              </Button>
-            ))}
-          </div>
-
-          {/* Session list */}
-          <div className="mx-3 border-t border-hairline" />
-          <div className="px-5 pt-3 pb-1 text-xs font-medium text-muted-soft">
-            최근 대화
-          </div>
-          <ScrollArea className="min-h-0 flex-1">
-            <nav className="px-2 py-1">
-              {!loading && !sessions.length && (
-                <div className="px-3 py-4 text-xs text-muted-soft">
-                  아직 채팅이 없습니다
-                </div>
-              )}
-              {sessions.map((s) => {
-                const active = s.id === activeSessionId;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => onSelect(s.id)}
-                    className={`flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors ${active && "bg-canvas-card text-ink"}`}
-                    onMouseEnter={(e) => {
-                      if (!active)
-                        e.currentTarget.style.backgroundColor = css("color-canvas-soft");
-                    }}
-                    onMouseLeave={(e) => {
-                      if (!active) e.currentTarget.style.backgroundColor = "transparent";
-                    }}
+      <SidebarContent className="overflow-hidden">
+        <SidebarGroup>
+          <SidebarGroupLabel>메뉴</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {APP_NAV.map(({ key, href, label, icon: Icon }) => (
+                <SidebarMenuItem key={key}>
+                  <SidebarMenuButton
+                    isActive={activeNav === key}
+                    tooltip={label}
+                    onClick={() => router.push(href)}
                   >
-                    <span className="flex-1 truncate">{truncate(s.title, 28)}</span>
-                    <span className="shrink-0 text-[11px] text-muted-soft">
+                    <Icon />
+                    <span>{label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarSeparator />
+
+        <SidebarGroup className="min-h-0 flex-1">
+          <SidebarGroupLabel>최근 대화</SidebarGroupLabel>
+          <SidebarGroupContent className="min-h-0 flex-1 overflow-y-auto">
+            {loading && (
+              <div className="px-2 py-2 text-xs text-sidebar-foreground/60">
+                불러오는 중…
+              </div>
+            )}
+            {!loading && !sessions.length && (
+              <div className="px-2 py-2 text-xs text-sidebar-foreground/60">
+                아직 채팅이 없습니다
+              </div>
+            )}
+            <SidebarMenu>
+              {sessions.map((s) => (
+                <SidebarMenuItem key={s.id}>
+                  <SidebarMenuButton
+                    isActive={s.id === activeSessionId}
+                    tooltip={s.title}
+                    onClick={() => onSelect(s.id)}
+                  >
+                    <span className="flex-1 truncate">{s.title}</span>
+                    <span className="shrink-0 text-[11px] text-sidebar-foreground/60">
                       {dayjs(s.lastActivity).fromNow()}
                     </span>
-                  </button>
-                );
-              })}
-              {/* Infinite scroll sentinel */}
-              <div ref={sentinelRef} className="h-px" />
-              {isFetchingNextPage && (
-                <div className="px-3 py-3 text-center text-xs text-muted-soft">
-                  불러오는 중…
-                </div>
-              )}
-            </nav>
-          </ScrollArea>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+            {/* Infinite scroll sentinel */}
+            <div ref={sentinelRef} className="h-px" />
+            {isFetchingNextPage && (
+              <div className="px-2 py-3 text-center text-xs text-sidebar-foreground/60">
+                불러오는 중…
+              </div>
+            )}
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
 
-          {/* Footer: settings, sister sites, logout */}
-          <div className="border-t border-hairline px-3 py-2">
-            <MoreMenu activeNav={activeNav} collapsed={false} />
-          </div>
-        </>
-      ) : (
-        /* Collapsed: Claude.ai-style icon-only strip */
-        <div className="flex h-full flex-col items-center gap-2 py-3">
-          <Button
-            variant="ghost"
-            size="icon-lg"
-            onClick={onToggle}
-            aria-label="Open sidebar"
-          >
-            <PanelLeft className="h-5 w-5" />
-          </Button>
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <MoreMenu activeNav={activeNav} />
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
 
-          <Button variant="ghost" size="icon-lg" onClick={onNew} aria-label="새 채팅">
-            <SquarePen className="h-5 w-5" />
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="icon-lg"
-            onClick={() => router.push("/search")}
-            aria-label="대화 검색"
-            className={cn(activeNav === "search" && "bg-canvas-card text-ink")}
-          >
-            <Search className="h-5 w-5" />
-          </Button>
-
-          <div className="my-1 w-6 border-t border-hairline" />
-
-          {APP_NAV.map(({ key, href, label, icon: Icon }) => (
-            <Button
-              key={key}
-              variant="ghost"
-              size="icon-lg"
-              onClick={() => router.push(href)}
-              aria-label={label}
-              className={cn(activeNav === key && "bg-canvas-card text-ink")}
-            >
-              <Icon className="h-5 w-5" />
-            </Button>
-          ))}
-
-          {/* Spacer */}
-          <div className="flex-1" />
-
-          <MoreMenu activeNav={activeNav} collapsed />
-        </div>
-      )}
-    </aside>
+      <SidebarRail />
+    </Sidebar>
   );
 };
