@@ -217,7 +217,7 @@ export const SessionSidebar = ({ activeSessionId, activeNav, onSelect }: Props) 
               <div className="grid flex-1 text-left leading-tight">
                 <span className="truncate text-sm font-semibold">하치와레 메이트</span>
                 <span className="truncate text-xs text-muted-foreground">
-                  우리 둘만의 메이트
+                  개인 AI 메이트
                 </span>
               </div>
             </SidebarMenuButton>
@@ -250,7 +250,7 @@ export const SessionSidebar = ({ activeSessionId, activeNav, onSelect }: Props) 
 
         <SidebarGroup className="min-h-0 flex-1">
           <SidebarGroupLabel>최근 대화</SidebarGroupLabel>
-          <SidebarGroupContent className="min-h-0 flex-1 overflow-y-auto">
+          <SidebarGroupContent className="min-h-0 flex-1 [scrollbar-width:thin] overflow-y-auto pr-1.5 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-sidebar-border">
             {loading && (
               <div className="px-2 py-2 text-xs text-sidebar-foreground/60">
                 불러오는 중…
@@ -267,10 +267,11 @@ export const SessionSidebar = ({ activeSessionId, activeNav, onSelect }: Props) 
                   <SidebarMenuButton
                     isActive={s.id === activeSessionId}
                     tooltip={s.title}
+                    className="pr-1"
                     onClick={() => onSelect(s.id)}
                   >
                     <span className="flex-1 truncate">{s.title}</span>
-                    <span className="shrink-0 text-[11px] text-sidebar-foreground/60">
+                    <span className="shrink-0 text-[11px] text-sidebar-foreground/60 tabular-nums">
                       {dayjs(s.lastActivity).fromNow()}
                     </span>
                   </SidebarMenuButton>
