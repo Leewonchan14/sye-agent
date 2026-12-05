@@ -88,91 +88,87 @@ export const PasswordGate = ({ onSuccess }: PasswordGateProps) => {
   );
 
   return (
-    <div
-      className="flex min-h-dvh flex-col items-center justify-center px-4 py-32"
-      style={{ backgroundColor: "var(--color-canvas)" }}
-    >
-      <form
-        onSubmit={handleSubmit}
-        className={`flex w-80 max-w-full flex-col items-center gap-5 rounded-xl border p-8 ${
-          isShaking ? "animate-shake" : ""
-        }`}
-        style={{
-          borderColor: "var(--color-hairline)",
-          backgroundColor: "var(--color-surface)",
-        }}
-      >
-        <Image
-          src="/munjackgui.png"
-          alt="munjackgu"
-          width={80}
-          height={80}
-          className="rounded-full border-2 border-primary"
-          priority
-        />
-
-        <h1 className="text-lg font-medium" style={{ color: "var(--color-ink)" }}>
-          하치와레 메이트
-        </h1>
-
-        <p
-          className="text-center text-xs leading-relaxed"
-          style={{ color: "var(--color-muted)" }}
-        >
-          알고 있어?〜 100일케이크 밑판에 적힌 문구…
-          <br />
-          그게 힌트…라는 거야!?
-          <br />
-          띄워쓰기 없이, 느낌표 없이 입력하는 거야…!
-        </p>
-
-        <div className="w-full space-y-3">
-          <InputGroup className="border-primary! has-[[data-slot=input-group-control]:focus-visible]:ring-0">
-            <InputGroupInput
-              ref={inputRef}
-              id="password"
-              name="password"
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              placeholder="비밀번호"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={isLoading}
-              className="text-center tracking-widest"
-              autoFocus
-            />
-
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
-                size="icon-xs"
-                onClick={() => setShowPassword((visible) => !visible)}
-                disabled={isLoading}
-                aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
-                className="text-muted-foreground"
-              >
-                {showPassword ? <EyeOff /> : <Eye />}
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
-
-          <Button
-            type="submit"
-            className="w-full border border-primary"
-            disabled={isLoading || !password.trim()}
-          >
-            {isLoading ? "확인 중..." : "입장하기"}
-          </Button>
+    <div className="flex min-h-dvh flex-col bg-canvas">
+      <header className="border-b border-hairline">
+        <div className="mx-auto flex h-14 w-full max-w-4xl items-center gap-3 px-4">
+          <div className="flex flex-col">
+            <span className="text-sm font-semibold text-ink">하치와레 메이트</span>
+            <span className="text-xs text-muted-foreground">개인 AI 메이트</span>
+          </div>
         </div>
+      </header>
 
-        {error && (
-          <p className="text-sm font-medium" style={{ color: "var(--color-error)" }}>
-            {error}
+      <main className="flex flex-1 items-center justify-center px-4 py-10">
+        <form
+          onSubmit={handleSubmit}
+          className={`flex w-full max-w-[420px] flex-col items-center gap-5 rounded-xl border border-hairline bg-surface p-6 shadow-sm ${
+            isShaking && "animate-shake"
+          }`}
+        >
+          <Image
+            src="/munjackgui.png"
+            alt="munjackgu"
+            width={80}
+            height={80}
+            className="rounded-full border-2 border-primary"
+            priority
+          />
+
+          <h1 className="text-lg font-medium text-ink">하치와레 메이트</h1>
+
+          <p className="text-center text-xs leading-relaxed text-muted-foreground">
+            알고 있어?〜 100일케이크 밑판에 적힌 문구…
+            <br />
+            그게 힌트…라는 거야!?
+            <br />
+            띄워쓰기 없이, 느낌표 없이 입력하는 거야…!
           </p>
-        )}
-      </form>
+
+          <div className="w-full space-y-3">
+            <InputGroup className="border-primary! has-[[data-slot=input-group-control]:focus-visible]:ring-0">
+              <InputGroupInput
+                ref={inputRef}
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                placeholder="비밀번호"
+                aria-label="비밀번호"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
+                className="text-center tracking-widest"
+                autoFocus
+              />
+
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  size="icon-xs"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  disabled={isLoading}
+                  aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
+                  className="text-muted-foreground"
+                >
+                  {showPassword ? <EyeOff /> : <Eye />}
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+
+            <Button
+              type="submit"
+              className="w-full border border-primary"
+              disabled={isLoading || !password.trim()}
+            >
+              {isLoading ? "확인 중..." : "입장하기"}
+            </Button>
+          </div>
+
+          {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+        </form>
+      </main>
     </div>
   );
 };
