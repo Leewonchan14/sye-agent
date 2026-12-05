@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>성예은.wonchan.kr — OG card</title>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("./fonts/geist-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("./fonts/geist-mono-latin.woff2") format("woff2");
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        background: #fdf6f5;
+        color: #141312;
+        font-family: "Geist", "Noto Sans CJK KR", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .canvas {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        background: #fdf6f5;
+      }
+
+      /* ── left copy block ─────────────────────────────── */
+      .left {
+        position: absolute;
+        left: 72px;
+        top: 72px;
+        width: 540px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 540px;
+        height: 40px;
+      }
+
+      .avatar {
+        border-radius: 999px;
+        object-fit: cover;
+        background: #fcf0ee;
+        flex: none;
+      }
+
+      .brand .avatar {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #e8d6d3;
+      }
+
+      .brand-name {
+        font-size: 16px;
+        font-weight: 500;
+        color: #141312;
+        white-space: nowrap;
+        line-height: 1.4;
+      }
+
+      .headline {
+        margin-top: 56px;
+        font-size: 44px;
+        font-weight: 500;
+        line-height: 1.32;
+        letter-spacing: -0.4px;
+        color: #141312;
+      }
+
+      .headline span {
+        display: block;
+        white-space: nowrap;
+      }
+
+      .subcopy {
+        margin-top: 20px;
+        width: 470px;
+        font-size: 16px;
+        line-height: 1.65;
+        color: #6c5d5b;
+        word-break: keep-all;
+      }
+
+      .signature {
+        position: absolute;
+        left: 72px;
+        top: 560px;
+        width: 470px;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 13px;
+        line-height: 1.2;
+        color: #8e7d7a;
+        white-space: nowrap;
+      }
+
+      /* ── right app window mockup ─────────────────────── */
+      .window {
+        position: absolute;
+        left: 648px;
+        top: 95px;
+        width: 480px;
+        height: 440px;
+        display: flex;
+        background: #fef9f9;
+        border: 1px solid #e8d6d3;
+        border-radius: 18px;
+        box-shadow: 0 18px 48px rgba(184, 93, 101, 0.1);
+        overflow: hidden;
+      }
+
+      .side {
+        width: 128px;
+        flex: none;
+        padding: 12px;
+        background: #fdf6f5;
+        border-right: 1px solid #e8d6d3;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .side-brand {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .side-brand .avatar {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #e8d6d3;
+      }
+
+      .side-brand-name {
+        font-size: 9px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: #141312;
+        white-space: nowrap;
+      }
+
+      .nav {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .nav-row {
+        height: 20px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 9px;
+        line-height: 1;
+        color: #3d3837;
+        white-space: nowrap;
+      }
+
+      .nav-dot {
+        width: 3px;
+        height: 3px;
+        flex: none;
+        border-radius: 999px;
+        background: #b85d65;
+        opacity: 0.7;
+      }
+
+      .side-divider {
+        height: 1px;
+        background: #e8d6d3;
+        margin: 12px 0 10px;
+      }
+
+      .recent-label {
+        font-size: 8px;
+        line-height: 1.3;
+        color: #8e7d7a;
+        white-space: nowrap;
+      }
+
+      .recent-row {
+        margin-top: 6px;
+        font-size: 8.5px;
+        line-height: 1.3;
+        color: #6c5d5b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .chat {
+        flex: 1;
+        min-width: 0;
+        background: #fdf6f5;
+        display: flex;
+        flex-direction: column;
+        padding: 0 12px 12px;
+      }
+
+      .chat-main {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: 10px;
+      }
+
+      .chat .avatar {
+        width: 56px;
+        height: 56px;
+      }
+
+      .greeting-name {
+        margin-top: 10px;
+        width: 100%;
+        text-align: center;
+        font-size: 16px;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
+
+      .greeting-name .name {
+        color: #141312;
+        font-weight: 500;
+      }
+
+      .greeting-name .honorific {
+        color: #6c5d5b;
+      }
+
+      .greeting-line {
+        margin-top: 6px;
+        width: 100%;
+        text-align: center;
+        font-size: 10px;
+        line-height: 1.4;
+        color: #141312;
+        white-space: nowrap;
+      }
+
+      .greeting-sub {
+        margin-top: 4px;
+        width: 100%;
+        text-align: center;
+        font-size: 9px;
+        line-height: 1.4;
+        color: #8e7d7a;
+        white-space: nowrap;
+      }
+
+      .chips {
+        margin-top: 12px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .chip {
+        font-size: 9px;
+        line-height: 1.2;
+        color: #3d3837;
+        background: #fcf0ee;
+        border: 1px solid #e8d6d3;
+        border-radius: 999px;
+        padding: 5px 9px;
+        white-space: nowrap;
+      }
+
+      .composer {
+        flex: none;
+        height: 40px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 7px 0 12px;
+        background: #fcf0ee;
+        border: 1px solid #e8d6d3;
+        border-radius: 14px;
+      }
+
+      .composer-placeholder {
+        flex: 1;
+        min-width: 0;
+        font-size: 9px;
+        line-height: 1.2;
+        color: #8e7d7a;
+        white-space: nowrap;
+      }
+
+      .send {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: #d96c75;
+        color: #fdf6f5;
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <section class="left">
+        <div class="brand" data-fit>
+          <img class="avatar" src="../../public/munjackgui.png" alt="하치와레" />
+          <span class="brand-name">하치와레 메이트</span>
+        </div>
+        <h1 class="headline">
+          <span data-fit>작고 귀여운 하치와레가</span>
+          <span data-fit>메이트로 도와줄게요♪</span>
+        </h1>
+        <p class="subcopy" data-fit>
+          대화부터 기념일, 데이트, 가계부까지 — 둘만의 기록을 한곳에서.
+        </p>
+      </section>
+
+      <div class="signature" data-fit>성예은.wonchan.kr</div>
+
+      <section class="window" data-fit>
+        <aside class="side">
+          <div class="side-brand" data-fit>
+            <img class="avatar" src="../../public/munjackgui.png" alt="" />
+            <span class="side-brand-name">하치와레 메이트</span>
+          </div>
+
+          <nav class="nav">
+            <div class="nav-row" data-fit><span class="nav-dot"></span>가계부</div>
+            <div class="nav-row" data-fit><span class="nav-dot"></span>우리 캘린더</div>
+            <div class="nav-row" data-fit><span class="nav-dot"></span>데이트 추천</div>
+            <div class="nav-row" data-fit><span class="nav-dot"></span>데이트 지도</div>
+            <div class="nav-row" data-fit><span class="nav-dot"></span>골라 줘</div>
+          </nav>
+
+          <div class="side-divider"></div>
+          <div class="recent-label" data-fit>최근 대화</div>
+          <div class="recent-row" data-fit>주말 데이트 코스</div>
+          <div class="recent-row" data-fit>기념일 준비</div>
+        </aside>
+
+        <div class="chat">
+          <div class="chat-main">
+            <img class="avatar" src="../../public/munjackgui.png" alt="하치와레" />
+            <div class="greeting-name" data-fit>
+              <span class="name">예은</span><span class="honorific">님…!</span>
+            </div>
+            <p class="greeting-line" data-fit>저녁이 왔어…! 둘이서 저녁 어때…?</p>
+            <p class="greeting-sub" data-fit>오늘도 둘이서 즐겁게…♪</p>
+            <div class="chips" data-fit>
+              <span class="chip">주말 데이트 어디 가지?</span>
+              <span class="chip">기념일 뭐 하지?</span>
+            </div>
+          </div>
+
+          <div class="composer">
+            <span class="composer-placeholder" data-fit>뭐 하고 싶어…?</span>
+            <span class="send">↑</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
