@@ -255,7 +255,7 @@ const EntryForm = ({ ledger, defaultDate, entry, onOpenChange }: Omit<Props, "op
     },
     onSuccess: (id) => {
       toast.success("기록을 지웠어요.", {
-        duration: 8000,
+        duration: 5000,
         ...(id == null
           ? {}
           : { action: { label: "되돌리기", onClick: () => void restoreEntry(id) } }),
