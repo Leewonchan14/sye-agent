@@ -141,7 +141,7 @@ export const SidebarLayout = ({
         onSelect={onSelect}
       />
       <SidebarInset className="min-w-0 overflow-hidden md:border md:border-sidebar-border">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4 lg:px-6">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-4 lg:px-6">
           <SidebarTrigger className="-ml-1" />
           <Separator
             orientation="vertical"
