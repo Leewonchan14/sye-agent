@@ -40,7 +40,8 @@ export const POST = async (req: Request) => {
   after(writeRecapComments);
   try {
     const origin = publicOrigin(req);
-    const siteOrigin = new URL(req.url).origin;
+    // 프록시 뒤에서는 req.url이 내부 주소라 알림 링크에 공개 주소를 쓴다.
+    const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
     const [monitor, dates] = await Promise.all([
       runDailyCollectTick(origin, undefined, siteOrigin),
       dateSpotTick(origin, siteOrigin),
