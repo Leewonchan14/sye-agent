@@ -1,6 +1,6 @@
 # oracle 배포
 
-앱(`sye-prod-app`, 3210)과 Postgres(`sye-prod-db`, 127.0.0.1:5462)를 compose로 띄운다. 외부 접속은 Caddy(`~/caddy-public`)만 받는다.
+앱(`sye-prod-app`, 3210)과 Postgres(`sye-prod-db`, 127.0.0.1과 172.17.0.1의 5462)를 compose로 띄운다. 외부 접속은 Caddy(`~/caddy-public`)만 받는다.
 
 ## 환경변수 (저장소 루트, 권한 600, 커밋 금지)
 
