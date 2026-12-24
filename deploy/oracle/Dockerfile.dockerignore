@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+.env*
+!.env.example
+deploy
+e2e
+test-results
+playwright-report
+*.csv
+KakaoTalk*
+*.tsbuildinfo

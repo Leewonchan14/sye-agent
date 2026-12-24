@@ -1,0 +1,76 @@
+# 사용법은 README.md. 비밀값은 저장소 루트의 .env.db, .env.app에만 둔다 (커밋 금지).
+name: sye-agent-prod
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: sye-prod-db
+    restart: unless-stopped
+    env_file: ../../.env.db
+    # 벡터 인덱스를 병렬로 만들 때 기본값(64MB)으로는 부족하다.
+    shm_size: 1gb
+    # 172.17.0.1: Hermes 샌드박스(docker)가 조회하는 주소. 공인 주소에는 열지 않는다.
+    ports:
+      - "127.0.0.1:5462:5432"
+      - "172.17.0.1:5462:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # 초기화 중에 뜨는 임시 서버는 TCP를 받지 않으므로 TCP로 확인한다.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # 운영 DB 마이그레이션 (deploy.sh가 앱을 바꾸기 전에 실행)
+  migrate:
+    profiles: ["tools"]
+    image: sye-agent-prod-build:${TAG:-latest}
+    build:
+      context: ../..
+      dockerfile: deploy/oracle/Dockerfile
+      target: build
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://xn--oj4bo2g00a.wonchan.kr}
+    env_file: ../../.env.app
+    command: ["npx", "drizzle-kit", "migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    image: sye-agent-prod:${TAG:-latest}
+    container_name: sye-prod-app
+    build:
+      context: ../..
+      dockerfile: deploy/oracle/Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://xn--oj4bo2g00a.wonchan.kr}
+    restart: unless-stopped
+    env_file: ../../.env.app
+    # 127.0.0.1: Caddy, 172.17.0.1: Hermes 샌드박스가 결과를 보내는 주소. 공인 주소에는 열지 않는다.
+    ports:
+      - "127.0.0.1:3210:3210"
+      - "172.17.0.1:3210:3210"
+    volumes:
+      - model-cache:/app/node_modules/@huggingface/transformers/.cache
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3210/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pgdata:
+    external: true
+    name: sye-prod-pgdata
+  model-cache:
